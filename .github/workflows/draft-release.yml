@@ -51,7 +51,6 @@ jobs:
     runs-on: ubuntu-24.04
     environment:
       name: release-approval
-      deployment: false
     permissions:
       contents: write # Create the tag and the draft release
 
