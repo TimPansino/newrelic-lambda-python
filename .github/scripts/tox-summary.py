@@ -25,6 +25,7 @@ GITHUB_SUMMARY = Path(os.environ.get("GITHUB_STEP_SUMMARY", TOX_DIR / "summary.m
 RESULTS_FILE_RE = re.compile(
     r"(?P<job_name>[a-zA-Z0-9_-]+)-(?P<job_num>\d+)-(?P<run_id>[a-zA-Z0-9]+)-(?P<job_id>[a-zA-Z0-9_-]+)-results.json"
 )
+NO_RESULTS_ERROR = "No tox results found."
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[a-zA-Z]")
 PYTEST_SUMMARY_RE = re.compile(r"=+ (?P<summary>.+?) in (?P<duration>[\d.]+)s(?: \([\d:]+\))? =+")
 PYTEST_COUNT_RE = re.compile(r"(\d+) (passed|failed|skipped|xfailed|xpassed|errors?|warnings?|deselected|rerun)")
@@ -72,7 +73,7 @@ def main():
             results.update(sub_results)
 
     if not results:
-        raise RuntimeError("No tox results found.")
+        raise RuntimeError(NO_RESULTS_ERROR)
 
     with GITHUB_SUMMARY.open("w") as output_fp:
         summary = summarize_results(results)
@@ -150,7 +151,7 @@ def extract_pytest_counts(result):
                         PYTEST_COUNT_NORMALIZE.get(name, name): int(num)
                         for num, name in PYTEST_COUNT_RE.findall(match.group("summary"))
                     }
-        except Exception:
+        except Exception:  # noqa: PERF203
             pass
 
     return {}
