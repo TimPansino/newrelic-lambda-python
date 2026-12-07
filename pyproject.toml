@@ -17,7 +17,7 @@
 # ===========================
 
 [project]
-name="newrelic-lambda"
+name="tpansino-newrelic-lambda"
 description = "New Relic Lambda"
 authors = [{name = "New Relic", email = "open-source@newrelic.com"}]
 maintainers = [{name = "New Relic", email = "open-source@newrelic.com"}]
