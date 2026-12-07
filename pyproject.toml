@@ -42,6 +42,17 @@ dynamic = ["version"]
 [project.urls]
 GitHub = "https://github.com/newrelic/newrelic-lambda-python"
 
+[dependency-groups]
+# CI tooling, run with: uv run --locked --only-group ci <tool>
+ci = [
+    "tox",
+    "tox-uv>=1",
+    "coverage",
+    "pre-commit",
+]
+# Test environment dependencies, installed into tox environments by tox-uv
+tests = ["pytest", "pytest-cov", "boto3"]
+
 [build-system]
 requires = [
     "setuptools>=77.0.3",
