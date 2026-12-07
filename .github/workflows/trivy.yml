@@ -64,7 +64,6 @@ jobs:
           format: table
           exit-code: 1
           severity: "CRITICAL,HIGH,MEDIUM,LOW"
-          trivyignores: ".github/.trivyignore"
 
       - name: Scan Repository on Schedule (SARIF)
         if: ${{ github.event_name == 'schedule' }}
@@ -75,7 +74,6 @@ jobs:
           format: "sarif"
           output: "trivy-results.sarif"
           severity: "CRITICAL,HIGH,MEDIUM,LOW"
-          trivyignores: ".github/.trivyignore"
 
       - name: Upload Scan Results to Security Tab
         if: ${{ github.event_name == 'schedule' }}
