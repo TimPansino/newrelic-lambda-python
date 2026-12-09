@@ -31,8 +31,7 @@ ADDITIONAL_EXCLUDED_DIRECTORIES:
   - .tox
   - .venv
   - megalinter-reports
-  - newrelic.egg-info
-  - newrelic/packages
+  - newrelic_lambda.egg-info
 
 ENABLE_LINTERS: # If you use ENABLE_LINTERS variable, all other linters will be disabled by default
   - ACTION_ACTIONLINT
